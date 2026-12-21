@@ -62,4 +62,4 @@ Good to know:
 - Questions and the Claude instruction text: `src/config/questions.ts`
 - Default slot times: `src/config/slots.ts` (or change them in the app's Settings)
 - Colours and fonts: `src/index.css`
-- App icon: `icon-src/icon.svg` (the PNGs in `public/icons` are made from it)
+- App icon: the `icon-*.png`, `apple-touch-icon.png` and `favicon*` files in `public`
