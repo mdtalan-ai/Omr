@@ -13,8 +13,8 @@ import { defineConfig, type Plugin } from 'vite'
 export default defineConfig(({ command, mode }) => ({
   // Where the app lives on the web. GitHub Pages serves it at https://YOURNAME.github.io/<repo name>/,
   // so the published build uses "/<repo name>/". The deploy workflow passes the real repo name in BASE_PATH;
-  // building on your own computer defaults to "/omr/". The dev server on your computer uses "/".
-  base: command === 'build' ? (process.env.BASE_PATH ?? '/omr/') : '/',
+  // building on your own computer defaults to "/Omr/". The dev server on your computer uses "/".
+  base: command === 'build' ? (process.env.BASE_PATH ?? '/Omr/') : '/',
   plugins: [react(), tailwindcss(), offline(), ...(mode === 'phone' ? [basicSsl()] : [])],
 }))
 
