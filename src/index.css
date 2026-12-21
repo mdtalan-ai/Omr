@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/*
+  Omr design tokens.
+  Colours live in CSS variables so light and dark mode (and each time slot's mood)
+  can swap them without touching components. Tailwind classes like `bg-ground`
+  or `text-ink` read these variables.
+*/
+@theme inline {
+  --font-sans: "Instrument Sans Variable", "Vazirmatn Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-fa: "Vazirmatn Variable", "Instrument Sans Variable", ui-sans-serif, sans-serif;
+
+  --color-ground: var(--ground);   /* page background */
+  --color-surface: var(--surface); /* raised areas: tab bar, sheets */
+  --color-ink: var(--ink);         /* main text */
+  --color-muted: var(--muted);     /* secondary text */
+  --color-line: var(--line);       /* hairlines */
+  --color-accent: var(--accent);   /* the one accent (blue) */
+  --color-lapis: var(--lapis);     /* support colour */
+  --color-mood: var(--mood);       /* current time slot's tint */
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #f4f2f5;   /* pale dusk lilac */
+  --surface: #fbfafc;
+  --ink: #23202b;      /* aubergine ink */
+  --muted: #6e6878;
+  --line: #e2dde6;
+  --accent: #3566b0;  /* calm blue */
+  --lapis: #2c4a6e;
+  --mood: var(--ground);
+  --sky-dim: 0;        /* darkens the sky illustrations in dark mode */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #15141c;
+    --surface: #1d1c26;
+    --ink: #ece8f0;
+    --muted: #9c96a8;
+    --line: #2d2b38;
+    --accent: #86aeea;
+    --lapis: #8fb0d8;
+    --sky-dim: 0.3;
+  }
+}
+
+/* Each time slot tints the check-in screen. */
+[data-slot="morning"] { --mood: #f6e5e1; }
+[data-slot="midday"]  { --mood: #f3f0e4; }
+[data-slot="night"]   { --mood: #e2e5f0; }
+@media (prefers-color-scheme: dark) {
+  [data-slot="morning"] { --mood: #231c25; }
+  [data-slot="midday"]  { --mood: #1e1f23; }
+  [data-slot="night"]   { --mood: #11152a; --sky-dim: 0; }
+}
+
+* { min-width: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+/* Persian text: a touch more line height, Vazirmatn first. */
+:lang(fa) { font-family: var(--font-fa); line-height: 1.8; }
+
+/* Visible keyboard focus everywhere, never on tap. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+
+textarea { font: inherit; color: inherit; }
+input[type="time"] { font: inherit; color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+
+/* The answer box shows focus with its underline instead of a ring. */
+textarea:focus-visible { outline: none; }
